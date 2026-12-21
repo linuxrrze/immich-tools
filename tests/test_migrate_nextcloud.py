@@ -85,7 +85,7 @@ def check_complete(srv, tags=('Nextcloud', 'Nextcloud/Kopie', 'Nextcloud/sub'),
 
 # --- complete runs -------------------------------------------------------------
 
-@pytest.mark.parametrize('version', [(2, 0, 0), (3, 4, 1)])
+@pytest.mark.parametrize('version', [(2, 0, 0), (3, 4, 1), (4, 0, 1)])
 def test_migration_and_rerun(make_server, script, tmp_path, version):
     srv = seed(make_server(version=version))
     script.env = {**srv.env(), 'NEXTCLOUD_FOLDER': FOLDER}

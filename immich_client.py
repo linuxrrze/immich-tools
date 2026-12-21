@@ -1,6 +1,6 @@
 """Shared Immich API helpers and config loading for the immich-tools scripts.
 
-Checked against the Immich OpenAPI spec of v2.0.0 and v3.4.1
+Checked against the Immich OpenAPI spec of v2.0.0, v3.4.1 and v4.0.1
 (https://docs.immich.app/api, https://api.immich.app/).
 """
 

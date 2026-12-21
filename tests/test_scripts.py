@@ -33,7 +33,7 @@ def describe(make_server, llm, script):
     return setup
 
 
-@pytest.mark.parametrize('version', [(2, 0, 0), (3, 1, 0), (3, 4, 1)])
+@pytest.mark.parametrize('version', [(2, 0, 0), (3, 1, 0), (3, 4, 1), (4, 0, 1)])
 def test_add_image_description(describe, llm, script, tmp_path, version):
     srv, ids, other = describe(version)
 

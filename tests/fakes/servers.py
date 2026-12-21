@@ -5,7 +5,7 @@ instance has its own state, so tests do not influence each other.
 
 - Nextcloud lives below `<base>/nextcloud` (a sub-path install, like
   https://example.com/nextcloud); `nc_prefix=''` puts it at the root.
-- Immich lives below `<base>/api`; `version` selects the v2 or v3 behaviour.
+- Immich lives below `<base>/api`; `version` selects the v2, v3 or v4 behaviour.
 - `gate(kind)` blocks a chosen request until the test releases it, so tests
   can interrupt a client at an exact point without sleeps.
 """
@@ -106,7 +106,7 @@ class Gate:
 
 
 class FakeServer:
-    def __init__(self, version=(3, 4, 1), files=None, nc_prefix='/nextcloud',
+    def __init__(self, version=(4, 0, 1), files=None, nc_prefix='/nextcloud',
                  search_page_cap=1000):
         self.version = tuple(version)
         self.files = default_files() if files is None else files
@@ -470,7 +470,8 @@ def _make_handler(srv):
             self.send(200, self._asset_json(aid))
 
         def immich_PATCH(self):
-            # PATCH /assets/{id} exists since v3.0.0
+            # PATCH /assets/{id} exists since v3.0.0 (hidden from the API spec
+            # in v3) and is the documented method since v4.0.0
             if srv.version >= (3, 0, 0) and re.fullmatch(r'/api/assets/[^/]+', self.p):
                 return self._set_description('PATCH')
             m = re.fullmatch(r'/api/albums/([^/]+)', self.p)
@@ -502,6 +503,7 @@ def _make_handler(srv):
 
         def immich_PUT(self):
             p = self.p[len('/api'):]
+            # PUT /assets/{id}: documented until v3, still accepted (hidden) in v4
             if re.fullmatch(r'/assets/[^/]+', p):
                 return self._set_description('PUT')
             m = re.fullmatch(r'/albums/([^/]+)/assets', p)

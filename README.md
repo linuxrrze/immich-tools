@@ -9,7 +9,8 @@ Small Python tools for an [Immich](https://immich.app/) photo server:
 | `sync_images.py` | Checks which images in a local folder are already in Immich (accepted = new, rejected = duplicate). It does not upload anything yet. |
 | `list_albums.py` | Lists all albums with their IDs. |
 
-Works with Immich **v2** and **v3** (checked against the v3.4.1 API).
+Works with Immich **v2**, **v3** and **v4** (checked against the v3.4.1 and
+v4.0.1 API).
 
 ## Configuration
 
@@ -74,8 +75,8 @@ is then optional. [`.env.sample`](.env.sample) lists all of them.
 
 ### API key permissions
 
-The permissions each tool needs (checked against the Immich v2.0.0 and v3.4.1
-API). `GET /server/version` needs none.
+The permissions each tool needs (checked against the Immich v2.0.0, v3.4.1
+and v4.0.1 API; unchanged in v4). `GET /server/version` needs none.
 
 | Permission | Used for | `add_image_description` | `migrate_nextcloud` | `sync_images` | `list_albums` |
 |---|---|:-:|:-:|:-:|:-:|
@@ -194,7 +195,7 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-They cover the API client (v2 and v3 behaviour), the Nextcloud client, the
+They cover the API client (v2, v3 and v4 behaviour), the Nextcloud client, the
 Nextcloud migration (re-runs, duplicates, deleted and trashed assets, album and
 tag names, the lock, Ctrl+C/SIGTERM) and the description tool. A run takes
 about 20 seconds. The tests are not part of the Docker image.

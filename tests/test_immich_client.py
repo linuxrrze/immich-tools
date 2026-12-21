@@ -57,13 +57,14 @@ def test_add_description_size_guard(load, server):
     assert len(server.assets[aid]['description']) == limit
 
 
-# --- v2 / v3 branching -------------------------------------------------------
+# --- v2 / v3 / v4 branching --------------------------------------------------
 
 @pytest.mark.parametrize('version, method', [
     ((2, 0, 0), 'PUT'),
     ((2, 7, 5), 'PUT'),
     ((3, 0, 0), 'PATCH'),
     ((3, 4, 1), 'PATCH'),
+    ((4, 0, 1), 'PATCH'),
 ])
 def test_add_description_method(load, make_server, version, method):
     srv = make_server(version=version)
@@ -75,12 +76,12 @@ def test_add_description_method(load, make_server, version, method):
 
 def test_server_version_is_cached(load, server):
     immich, _ = load(server.env(), nextcloud=False)
-    assert immich.server_version() == (3, 4, 1)
-    assert immich.server_version() == (3, 4, 1)
+    assert immich.server_version() == (4, 0, 1)
+    assert immich.server_version() == (4, 0, 1)
     assert server.requests.count(('GET', '/api/server/version')) == 1
 
 
-@pytest.mark.parametrize('version', [(2, 0, 0), (3, 1, 0), (3, 2, 0), (3, 4, 1)])
+@pytest.mark.parametrize('version', [(2, 0, 0), (3, 1, 0), (3, 2, 0), (3, 4, 1), (4, 0, 1)])
 def test_list_images_pagination(load, make_server, version):
     srv = make_server(version=version, search_page_cap=2)
     immich, _ = load(srv.env(), nextcloud=False)
@@ -104,7 +105,8 @@ def test_list_images_pagination(load, make_server, version):
         ['2', '4'] if version >= (3, 2, 0) else [2, 3])
 
 
-@pytest.mark.parametrize('version, device_fields', [((2, 0, 0), True), ((3, 0, 0), False), ((3, 4, 1), False)])
+@pytest.mark.parametrize('version, device_fields', [((2, 0, 0), True), ((3, 0, 0), False), ((3, 4, 1), False),
+                                                   ((4, 0, 1), False)])
 def test_upload_fields(load, make_server, tmp_path, version, device_fields):
     srv = make_server(version=version)
     immich, _ = load(srv.env(), nextcloud=False)
