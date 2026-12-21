@@ -10,8 +10,12 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-# Debian security updates that are newer than the base image
-RUN apt-get update \
+# Debian security updates that are newer than the base image. The layer would
+# otherwise come from the build cache forever (same base digest, same command),
+# so CI passes a new APT_CACHE_BUST value per run to force a fresh upgrade.
+ARG APT_CACHE_BUST
+RUN echo "apt cache bust: ${APT_CACHE_BUST:-none}" \
+ && apt-get update \
  && apt-get upgrade -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/*
 

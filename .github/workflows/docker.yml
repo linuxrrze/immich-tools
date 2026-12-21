@@ -77,6 +77,9 @@ jobs:
           context: .
           load: true
           tags: ${{ env.SCAN_TAG }}
+          # New value per run: re-run apt-get upgrade instead of reusing a
+          # cached layer with outdated Debian packages
+          build-args: APT_CACHE_BUST=${{ github.run_id }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -139,6 +142,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
+          # Same value as the scan build, so amd64 reuses the scanned layers
+          build-args: APT_CACHE_BUST=${{ github.run_id }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
