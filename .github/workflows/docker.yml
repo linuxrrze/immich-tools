@@ -88,6 +88,9 @@ jobs:
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: ${{ env.SCAN_TAG }}
+          # Trivy itself, installed here and reused by the gate step below.
+          # The action's default lags behind Trivy releases.
+          version: v0.77.0
           scanners: vuln,secret,misconfig
           format: sarif
           output: trivy-results.sarif
